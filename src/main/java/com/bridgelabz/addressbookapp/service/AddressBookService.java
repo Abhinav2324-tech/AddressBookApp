@@ -36,6 +36,7 @@ public class AddressBookService implements IAddressBookService {
 
     @Override
     public synchronized AddressBookData updateContact(int contactId, AddressBookDTO request) {
+        // Look up the contact index used by this operation.
         int index = findContactIndex(contactId);
         AddressBookData updatedContact = new AddressBookData(contactId, request);
         contacts.set(index, updatedContact);
@@ -48,6 +49,7 @@ public class AddressBookService implements IAddressBookService {
     }
 
     private int findContactIndex(int contactId) {
+        // Scan by contact ID and return the position of the record in the current list.
         for (int i = 0; i < contacts.size(); i++) {
             if (contacts.get(i).getContactId() == contactId) {
                 return i;
