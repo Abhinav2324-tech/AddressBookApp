@@ -1,3 +1,7 @@
+/*
+ * Exercises address book health behavior and checks the expected results for
+ * the cases in this use case.
+ */
 package com.bridgelabz.addressbookapp;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -15,27 +19,32 @@ class AddressBookHealthTests {
 
     @Test
     void reportsUpAtTheHealthRoute() throws Exception {
+        // Exercise reports up at the health route and check the expected outcome.
         mvc.perform(get("/addressbook/health")).andExpect(status().isOk()).andExpect(jsonPath("$.status").value("UP"));
     }
 
     @Test
     void servesTheStatusAsJson() throws Exception {
+        // Exercise serves the status as JSON and check the expected outcome.
         mvc.perform(get("/addressbook/health").accept("application/json")).andExpect(content().contentTypeCompatibleWith("application/json"));
     }
 
     @Test
     void advertisesGetForTheHealthRoute() throws Exception {
+        // Exercise advertises get for the health route and check the expected outcome.
         mvc.perform(options("/addressbook/health")).andExpect(status().isOk())
             .andExpect(header().string("Allow", org.hamcrest.Matchers.containsString("GET")));
     }
 
     @Test
     void rejectsPostToTheReadOnlyHealthRoute() throws Exception {
+        // Check that the code rejects post to the read only health route.
         mvc.perform(post("/addressbook/health")).andExpect(status().isMethodNotAllowed());
     }
 
     @Test
     void rejectsAnUnsupportedRepresentation() throws Exception {
+        // Check that the code rejects an unsupported representation.
         mvc.perform(get("/addressbook/health").accept("application/xml")).andExpect(status().isNotAcceptable());
     }
 }

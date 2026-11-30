@@ -48,6 +48,7 @@ public class AddressBookController {
     }
 
     private ResponseEntity<Map<String, Object>> response(String message, Object data) {
+        // Build the HTTP response from the result of this operation.
         return ResponseEntity.ok(Map.of("message", message, "data", data));
     }
 }
