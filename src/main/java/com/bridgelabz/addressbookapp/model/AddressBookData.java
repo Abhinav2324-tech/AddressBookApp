@@ -12,6 +12,7 @@ public class AddressBookData {
     private final String city;
 
     public AddressBookData(int contactId, String name, String phone, String city) {
+        // Store the values needed by the address book data.
         this.contactId = contactId;
         this.name = name;
         this.phone = phone;
@@ -19,6 +20,7 @@ public class AddressBookData {
     }
 
     public AddressBookData(int contactId, AddressBookDTO request) {
+        // Store the values needed by the address book data.
         this(contactId, request.name, request.phone, request.city);
     }
 

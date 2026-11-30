@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class AddressBookHealthController {
 
+    // This signature is part of the contract implemented by the application layer.
     @GetMapping("/addressbook/health")
     public Map<String, String> health() {
         return Map.of("status", "UP");

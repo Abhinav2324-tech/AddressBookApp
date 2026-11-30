@@ -18,6 +18,7 @@ public class AddressBookController {
 
     @Autowired
     public AddressBookController(IAddressBookService addressBookService) {
+        // Store the values needed by the address book controller.
         this.addressBookService = addressBookService;
     }
 
@@ -54,6 +55,7 @@ public class AddressBookController {
     }
 
     private ResponseEntity<ResponseDTO> response(String message, Object data) {
+        // Build the HTTP response from the result of this operation.
         return ResponseEntity.ok(new ResponseDTO(message, data));
     }
 }

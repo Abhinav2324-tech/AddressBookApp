@@ -9,6 +9,7 @@ import java.util.List;
  */
 public interface IAddressBookService {
 
+    // This signature is part of the contract implemented by the application layer.
     List<AddressBookData> getAllContacts();
 
     AddressBookData getContactById(int contactId);
