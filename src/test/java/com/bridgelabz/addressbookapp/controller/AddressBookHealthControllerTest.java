@@ -1,19 +1,16 @@
 /*
- * Exercises address book health behavior and checks the expected results for
- * the cases in this use case.
+ * Checks the health route and how it handles method and content negotiation.
  */
-package com.bridgelabz.addressbookapp;
+package com.bridgelabz.addressbookapp.controller;
 
+import org.junit.jupiter.api.Test;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-import com.bridgelabz.addressbookapp.controller.AddressBookHealthController;
-import org.junit.jupiter.api.Test;
-import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.setup.MockMvcBuilders;
-
-class AddressBookHealthTests {
+class AddressBookHealthControllerTest {
 
     private final MockMvc mvc = MockMvcBuilders.standaloneSetup(new AddressBookHealthController()).build();
 
