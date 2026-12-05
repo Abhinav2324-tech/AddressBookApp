@@ -1,21 +1,18 @@
 /*
- * Tests address book behavior by checking that the service returns the
- * expected results for its supported operations.
+ * Checks the contact operations provided by this use case.
  */
-package com.bridgelabz.addressbookapp;
-
-import static org.junit.jupiter.api.Assertions.*;
+package com.bridgelabz.addressbookapp.service;
 
 import com.bridgelabz.addressbookapp.dto.AddressBookDTO;
-import com.bridgelabz.addressbookapp.service.AddressBookService;
 import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
-class AddressBookServiceTests {
+class AddressBookServiceTest {
 
     private final AddressBookService service = new AddressBookService();
 
     private AddressBookDTO request(String name) {
-        // Exercise request and check the expected outcome.
+        // Create a contact request with known fields.
         var request = new AddressBookDTO();
         request.name = name;
         request.phone = "0123456789";
@@ -25,7 +22,7 @@ class AddressBookServiceTests {
 
     @Test
     void listsTheSampleRecord() throws Exception {
-        // Exercise lists the sample record and check the expected outcome.
+        // Check the pre-CRUD service supplies the single built-in sample record.
         assertEquals(1, service.getAllContacts().size());
     }
 
@@ -37,19 +34,19 @@ class AddressBookServiceTests {
 
     @Test
     void usesTheSubmittedNameForCreate() throws Exception {
-        // Check that the code uses the submitted name for create.
+        // Create a response record and check it carries the submitted name.
         assertEquals("Mira", service.createContact(request("Mira")).getName());
     }
 
     @Test
     void usesTheSubmittedNameForUpdate() throws Exception {
-        // Check that the code uses the submitted name for update.
+        // Send an update request and verify the returned record reflects the submitted name.
         assertEquals("Nila", service.updateContact(9, request("Nila")).getName());
     }
 
     @Test
     void keepsTheSampleListingAfterDelete() throws Exception {
-        // Check that the code keeps the sample listing after delete.
+        // Confirm that deletion does not remove the built-in sample before persistence is introduced.
         service.deleteContact(1);
         assertEquals(1, service.getAllContacts().size());
     }
