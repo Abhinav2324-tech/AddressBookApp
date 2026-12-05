@@ -1,19 +1,16 @@
 /*
- * Tests address book behavior by checking that records keep their identity
- * and copy the supplied field values.
+ * Checks contact identity and the fields copied from a contact request.
  */
-package com.bridgelabz.addressbookapp;
-
-import static org.junit.jupiter.api.Assertions.*;
+package com.bridgelabz.addressbookapp.model;
 
 import com.bridgelabz.addressbookapp.dto.AddressBookDTO;
-import com.bridgelabz.addressbookapp.model.AddressBookData;
 import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
-class AddressBookRecordTests {
+class AddressBookDataTest {
 
     private AddressBookDTO request(String name) {
-        // Exercise request and check the expected outcome.
+        // Create a contact request with known fields.
         var request = new AddressBookDTO();
         request.name = name;
         request.phone = "0123456789";

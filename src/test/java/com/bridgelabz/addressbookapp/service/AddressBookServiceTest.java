@@ -1,21 +1,18 @@
 /*
- * Tests address book behavior by checking that the service returns the
- * expected results for its supported operations.
+ * Checks the contact operations provided by this use case.
  */
-package com.bridgelabz.addressbookapp;
-
-import static org.junit.jupiter.api.Assertions.*;
+package com.bridgelabz.addressbookapp.service;
 
 import com.bridgelabz.addressbookapp.dto.AddressBookDTO;
-import com.bridgelabz.addressbookapp.service.AddressBookService;
 import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
-class AddressBookServiceTests {
+class AddressBookServiceTest {
 
     private final AddressBookService service = new AddressBookService();
 
     private AddressBookDTO request(String name) {
-        // Exercise request and check the expected outcome.
+        // Create a contact request with known fields.
         var request = new AddressBookDTO();
         request.name = name;
         request.phone = "0123456789";
